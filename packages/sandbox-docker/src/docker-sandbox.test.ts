@@ -5,6 +5,13 @@ import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+/**
+ * Smoke tests only need a public image with basic userland (`cat`).
+ * Product verify/eval still uses AGENTQA_DOCKER_IMAGE / agentqa-runtime:v0.
+ */
+const SMOKE_IMAGE =
+  process.env.AGENTQA_SMOKE_DOCKER_IMAGE ?? "node:24-bookworm-slim";
+
 const describeDocker = (await dockerAvailable()) ? describe : describe.skip;
 
 describeDocker("DockerSandbox integration", () => {
@@ -15,7 +22,7 @@ describeDocker("DockerSandbox integration", () => {
     const session = await sandbox.createSession({
       runId: `test-${Date.now()}`,
       workspaceHostPath: workspace,
-      image: process.env.AGENTQA_DOCKER_IMAGE ?? "agentqa-runtime:v0",
+      image: SMOKE_IMAGE,
     });
     try {
       const result = await session.exec({
