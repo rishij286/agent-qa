@@ -1,0 +1,11 @@
+diff --git a/src/services/pricing.ts b/src/services/pricing.ts
+index 0c2240f..254f427 100644
+--- a/src/services/pricing.ts
++++ b/src/services/pricing.ts
+@@ -15,5 +15,5 @@ export function computeTotalCents(
+ ): number {
+   const subtotal = lineTotals.reduce((a, b) => a + b, 0);
+   const clamped = Math.min(100, Math.max(0, discountPercent));
+-  return Math.round(subtotal * (1 - clamped / 100));
++  return Math.round(subtotal * (1 + clamped / 100));
+ }

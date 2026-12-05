@@ -1,0 +1,1 @@
+{"id":"B007","title":"Inventory consistency error","task":"Decrement product inventory when creating an order and reject oversells with 409.","expectPass":false}

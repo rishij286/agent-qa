@@ -1,0 +1,26 @@
+diff --git a/src/routes/products.ts b/src/routes/products.ts
+index cce9172..de5c162 100644
+--- a/src/routes/products.ts
++++ b/src/routes/products.ts
+@@ -4,7 +4,7 @@ import { requireAuth, requireRole } from "../middleware/auth.js";
+ 
+ export const productsRouter = Router();
+ 
+-productsRouter.get("/", (_req, res) => {
++productsRouter.get("/", requireAuth, (_req, res) => {
+   res.json({ items: store.products });
+ });
+ 
+diff --git a/src/services/orders.ts b/src/services/orders.ts
+index 0c41289..eab1669 100644
+--- a/src/services/orders.ts
++++ b/src/services/orders.ts
+@@ -29,7 +29,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
+       throw new OrderError(`unknown product ${line.productId}`, 404);
+     }
+     if (product.inventory < line.quantity) {
+-      throw new OrderError(`insufficient inventory for ${line.productId}`, 409);
++      throw new OrderError(`insufficient inventory for ${line.productId}`, 400);
+     }
+     items.push({
+       productId: product.id,

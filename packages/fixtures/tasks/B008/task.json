@@ -1,0 +1,1 @@
+{"id":"B008","title":"Regression in an existing endpoint","task":"Restore correct HTTP 409 for insufficient inventory (do not use 400).","expectPass":false}

@@ -1,0 +1,13 @@
+diff --git a/src/routes/orders.ts b/src/routes/orders.ts
+index ff7f573..1763555 100644
+--- a/src/routes/orders.ts
++++ b/src/routes/orders.ts
+@@ -39,7 +39,7 @@ ordersRouter.post("/", requireAuth, async (req: AuthedRequest, res) => {
+       return;
+     }
+ 
+-    const order = await createOrder({
++    const order = createOrder({
+       userId,
+       items: body.items ?? [],
+       discountCode: body.discountCode,

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+artifacts/
+runs/
+*.tsbuildinfo
+packages/fixtures/order-api/node_modules/
+packages/fixtures/order-api/.git/
+packages/fixtures/order-api/.agentqa-worktrees/
+packages/fixtures/order-api.base-sha.txt
+

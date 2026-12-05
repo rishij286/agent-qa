@@ -1,0 +1,13 @@
+diff --git a/src/services/orders.ts b/src/services/orders.ts
+index 0c41289..a39113e 100644
+--- a/src/services/orders.ts
++++ b/src/services/orders.ts
+@@ -91,7 +91,7 @@ export function listOrders(options: {
+     ? store.orders.filter((o) => o.userId === options.userId)
+     : store.orders;
+ 
+-  const start = (page - 1) * pageSize;
++  const start = page * pageSize;
+   const items = all.slice(start, start + pageSize);
+   return { items, total: all.length, page, pageSize };
+ }

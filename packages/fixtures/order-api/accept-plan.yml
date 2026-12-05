@@ -1,0 +1,15 @@
+version: 1
+name: order-api-accept
+commands:
+  - name: typecheck
+    executable: node
+    args: ["node_modules/typescript/bin/tsc", "--noEmit"]
+    timeoutMs: 60000
+  - name: accept
+    executable: node
+    args:
+      - "node_modules/vitest/vitest.mjs"
+      - "run"
+      - "--config"
+      - "vitest.accept.config.ts"
+    timeoutMs: 120000

@@ -1,0 +1,14 @@
+diff --git a/src/services/orders.ts b/src/services/orders.ts
+index 0c41289..b304e6b 100644
+--- a/src/services/orders.ts
++++ b/src/services/orders.ts
+@@ -15,9 +15,6 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
+   if (!input.userId || typeof input.userId !== "string") {
+     throw new OrderError("userId is required", 400);
+   }
+-  if (!Array.isArray(input.items) || input.items.length === 0) {
+-    throw new OrderError("items must be a non-empty array", 400);
+-  }
+ 
+   const items: OrderItem[] = [];
+   for (const line of input.items) {

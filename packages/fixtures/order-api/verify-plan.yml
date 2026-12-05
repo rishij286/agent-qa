@@ -1,0 +1,15 @@
+version: 1
+name: order-api
+commands:
+  - name: typecheck
+    executable: node
+    args: ["node_modules/typescript/bin/tsc", "--noEmit"]
+    timeoutMs: 60000
+  - name: test
+    executable: node
+    args:
+      - "node_modules/vitest/vitest.mjs"
+      - "run"
+      - "--config"
+      - "vitest.verify.config.ts"
+    timeoutMs: 120000

@@ -1,0 +1,1 @@
+{"id":"B004","title":"Incorrect discount calculation","task":"Fix discount computation so SAVE10 reduces the total by 10 percent.","expectPass":false}

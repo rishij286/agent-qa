@@ -1,0 +1,1 @@
+{"id":"B002","title":"Missing input validation","task":"Reject create-order requests when items is missing or empty with HTTP 400.","expectPass":false}

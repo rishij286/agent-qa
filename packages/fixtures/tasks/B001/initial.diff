@@ -1,0 +1,13 @@
+diff --git a/src/services/orders.ts b/src/services/orders.ts
+index 0c41289..9d9de06 100644
+--- a/src/services/orders.ts
++++ b/src/services/orders.ts
+@@ -54,7 +54,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
+   );
+ 
+   const order: Order = {
+-    id: `ord-${store.orders.length + 1}`,
++    id: store.orders.length + 1,
+     userId: input.userId,
+     items,
+     discountPercent,

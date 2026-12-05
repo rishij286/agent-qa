@@ -1,0 +1,17 @@
+diff --git a/src/routes/orders.ts b/src/routes/orders.ts
+index ff7f573..17e3ef4 100644
+--- a/src/routes/orders.ts
++++ b/src/routes/orders.ts
+@@ -32,12 +32,7 @@ ordersRouter.post("/", requireAuth, async (req: AuthedRequest, res) => {
+       userId?: string;
+     };
+ 
+-    // Customers may only create orders for themselves.
+     const userId = body.userId ?? user.id;
+-    if (user.role !== "admin" && userId !== user.id) {
+-      res.status(403).json({ error: "cannot create order for another user" });
+-      return;
+-    }
+ 
+     const order = await createOrder({
+       userId,
